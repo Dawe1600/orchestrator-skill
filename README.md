@@ -48,10 +48,29 @@ npx skills add Dawe1600/orchestrator-skill
 ```
 
 ### Option B: Manual global install
-Copy `skills/orchestrator/SKILL.md` into your global skills directory:
+Copy the **whole** `skills/orchestrator/` directory, not just `SKILL.md`. The skill needs all of these files, in this layout:
 
-- **Antigravity / Gemini:** `~/.gemini/config/skills/orchestrator/SKILL.md`
-- **Claude Code:** `~/.claude/skills/orchestrator/SKILL.md`
+```text
+orchestrator/
+├── SKILL.md
+├── brief.md           # worker brief template, read by dispatch.sh
+└── scripts/
+    ├── dispatch.sh    # creates the worktree and starts the agent
+    └── merge.sh       # merges a finished ticket and runs build + tests
+```
+
+Target directory:
+
+- **Claude Code:** `~/.claude/skills/orchestrator/`
+- **Antigravity / Gemini:** `~/.gemini/config/skills/orchestrator/`
+
+For example, for Claude Code (Bash, or Git Bash on Windows):
+
+```bash
+git clone https://github.com/Dawe1600/orchestrator-skill.git
+mkdir -p ~/.claude/skills/orchestrator
+cp -r orchestrator-skill/skills/orchestrator/. ~/.claude/skills/orchestrator/
+```
 
 ---
 
