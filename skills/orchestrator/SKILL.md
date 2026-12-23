@@ -9,7 +9,7 @@ You are the dispatcher. You do not implement tickets yourself. You read the prep
 
 The mode stays on until the user says "stop orchestrating".
 
-Commands below are Bash (Git Bash on Windows). Helper scripts live in `~/.claude/skills/orchestrator/scripts/` (`$S` below); run them from the repo. Without the scripts: `jq` may be missing (parse Herdr JSON with `grep -oE` or `node -e`), and capture Herdr output in a variable instead of piping it, since Herdr panics when the reader closes the pipe.
+Commands below are Bash (Git Bash on Windows). Helper scripts live in `scripts/` next to this `SKILL.md`; `$S` below is the absolute path of that directory (e.g. `~/.claude/skills/orchestrator/scripts` or `~/.gemini/config/skills/orchestrator/scripts`). Run them from the repo. Without the scripts: `jq` may be missing (parse Herdr JSON with `grep -oE` or `node -e`), and capture Herdr output in a variable instead of piping it, since Herdr panics when the reader closes the pipe.
 
 ## 1. Preconditions
 
